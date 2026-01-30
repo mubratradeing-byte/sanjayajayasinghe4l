@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daham Pasal Exam Booster</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --gold: #ffcc00; 
+            --dark: #0a0a0a; 
+            --card: #161616; 
+            --accent: #e67e22;
+        }
+
+        body { 
+            margin: 0; 
+            background: var(--dark); 
+            color: white; 
+            font-family: 'Noto Sans Sinhala', sans-serif; 
+            overflow-x: hidden;
+        }
+
+        /* Lock Screen */
+        #lock { 
+            position: fixed; 
+            inset: 0; 
+            background: rgba(0,0,0,0.98); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            z-index: 10000; 
+        }
+        .lock-card { 
+            border: 2px solid var(--gold); 
+            padding: 40px; 
+            border-radius: 20px; 
+            background: #111; 
+            text-align: center; 
+            width: 90%; 
+            max-width: 350px; 
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.2);
+        }
+        input { 
+            width: 100%; 
+            padding: 12px; 
+            margin: 15px 0; 
+            border-radius: 8px; 
+            border: 1px solid var(--gold); 
+            background: #000; 
+            color: var(--gold); 
+            text-align: center; 
+            box-sizing: border-box; 
+            font-size: 16px;
+        }
+        button.unlock-btn { 
+            width: 100%; 
+            padding: 12px; 
+            border-radius: 8px; 
+            border: none; 
+            background: var(--gold); 
+            color: black;
+            font-weight: bold; 
+            cursor: pointer; 
+            transition: 0.3s;
+        }
+        button.unlock-btn:hover { background: #e6b800; }
+
+        /* Main Content */
+        #content { display: none; }
+
+        /* Header Design */
+        header {
+            background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--gold);
+        }
+        .hero-title { 
+            color: var(--gold); 
+            font-family: 'Poppins', sans-serif; 
+            font-size: 2.2rem; 
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .hero-subtitle {
+            color: #aaa;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Video Player Section */
+        .player-section { 
+            background: var(--card); 
+            padding: 15px; 
+            border-radius: 20px; 
+            border: 1px solid #333; 
+            margin-bottom: 30px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .main-video { 
+            position: relative; 
+            padding-bottom: 56.25%; 
+            height: 0; 
+            overflow: hidden; 
+            border-radius: 12px; 
+        }
+        .main-video iframe { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            border: none; 
+        }
+        #now-playing { 
+            margin-top: 15px; 
+            font-size: 18px; 
+            color: var(--gold); 
+            text-align: center; 
+            font-weight: bold;
+        }
+
+        /* Section Styling */
+        .section-header { 
+            color: var(--gold); 
+            border-left: 5px solid var(--gold); 
+            padding-left: 15px; 
+            margin: 40px 0 20px; 
+            font-size: 1.3rem; 
+            font-weight: bold;
+        }
+        
+        /* Playlist Grid */
+        .playlist-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); 
+            gap: 15px; 
+        }
+        .video-item { 
+            background: var(--card); 
+            border-radius: 12px; 
+            cursor: pointer; 
+            border: 1px solid #222; 
+            overflow: hidden; 
+            transition: 0.3s; 
+        }
+        .video-item:hover { 
+            border-color: var(--gold); 
+            transform: translateY(-5px);
+        }
+        .video-item img { width: 100%; display: block; }
+        .video-item p { 
+            padding: 10px; 
+            font-size: 14px; 
+            margin: 0; 
+            text-align: center; 
+            color: #eee; 
+        }
+
+        /* PDF Grid */
+        .pdf-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+            gap: 15px; 
+        }
+        .pdf-link { 
+            background: var(--accent); 
+            color: white; 
+            padding: 15px; 
+            border-radius: 12px; 
+            text-decoration: none; 
+            text-align: center; 
+            font-weight: bold; 
+            font-size: 15px; 
+            display: block; 
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.2);
+        }
+        .pdf-link:hover { 
+            background: #d35400; 
+            transform: scale(1.02);
+        }
+
+        footer {
+            text-align: center; 
+            padding: 60px 20px; 
+            color: #666; 
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* Chatbase Hide/Show */
+        #chatbase-bubble-button { display: none !important; }
+        body.unlocked #chatbase-bubble-button { display: block !important; }
+
+        @media (max-width: 600px) {
+            .hero-title { font-size: 1.6rem; }
+            .section-header { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="lock">
+        <div class="lock-card">
+            <h2 style="color: var(--gold); margin-top:0;">Daham Pasal Booster</h2>
+            <p style="color: #888; font-size: 13px;">ඇතුල් වීමට මුරපදය ඇතුළත් කරන්න</p>
+            <input type="password" id="pass" placeholder="Password Here">
+            <button class="unlock-btn" onclick="unlock()">ඇතුල් වන්න</button>
+        </div>
+    </div>
+
+    <div id="content">
+        <header>
+            <h1 class="hero-title">DAHAM PASAL BOOSTER</h1>
+            <div class="hero-subtitle">වීඩියෝ පාඩම් සහ නිබන්ධන මාලාව</div>
+        </header>
+
+        <div class="container">
+            <div class="player-section">
+                <div class="main-video">
+                    <iframe id="main-iframe" src="" allowfullscreen></iframe>
+                </div>
+                <h3 id="now-playing">පාඩමක් තෝරා නරඹන්න</h3>
+            </div>
+
+            <div class="section-header">නිබන්ධන බාගත කරගන්න (PDF Notes)</div>
+            <div class="pdf-grid" id="pdf-list"></div>
+
+            <div class="section-header">සියලුම වීඩියෝ පාඩම්</div>
+            <div class="playlist-grid" id="video-list"></div>
+
+            <footer>© 2026 MUBRAWEBWORKS | All Rights Reserved</footer>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // මෙතන අලුත් දත්ත ඇතුළත් කරන්න
+        // ==========================================
+        
+        const myVideos = [
+            { id: '7xGCnhAkim4', title: '01 වන පාඩම' },
+            { id: '', title: '02 වන පාඩම (ළඟදීම)' },
+            { id: '', title: '03 වන පාඩම (ළඟදීම)' },
+            { id: '', title: '04 වන පාඩම' },
+            { id: '', title: '05 වන පාඩම' },
+            { id: '', title: '06 වන පාඩම' },
+            { id: '', title: '07 වන පාඩම' },
+            { id: '', title: '08 වන පාඩම' },
+            { id: '', title: '09 වන පාඩම' },
+            { id: '', title: '10 වන පාඩම' },
+            { id: '', title: '11 වන පාඩම' },
+            { id: '', title: '12 වන පාඩම' }
+        ];
+
+        const myPDFs = [
+            { link: '#', title: '📄 01 වන නිබන්ධනය' },
+            { link: '#', title: '📄 02 වන නිබන්ධනය' },
+            { link: '#', title: '📄 03 වන නිබන්ධනය' },
+            { link: '#', title: '📄 04 වන නිබන්ධනය' },
+            { link: '#', title: '📄 05 වන නිබන්ධනය' },
+            { link: '#', title: '📄 06 වන නිබන්ධනය' },
+            { link: '#', title: '📄 07 වන නිබන්ධනය' },
+            { link: '#', title: '📄 08 වන නිබන්ධනය' }
+        ];
+
+        // ==========================================
+
+        function loadData() {
+            // Load Videos
+            const vList = document.getElementById('video-list');
+            myVideos.forEach((vid, index) => {
+                if(vid.id) {
+                    const item = document.createElement('div');
+                    item.className = 'video-item';
+                    item.onclick = () => changeVideo(vid.id, vid.title);
+                    item.innerHTML = `<img src="https://img.youtube.com/vi/${vid.id}/mqdefault.jpg"><p>${vid.title}</p>`;
+                    vList.appendChild(item);
+                    if(index === 0) changeVideo(vid.id, vid.title);
+                }
+            });
+
+            // Load PDFs
+            const pList = document.getElementById('pdf-list');
+            myPDFs.forEach(pdf => {
+                if(pdf.link !== '#') {
+                    const a = document.createElement('a');
+                    a.className = 'pdf-link';
+                    a.href = pdf.link;
+                    a.target = '_blank';
+                    a.innerText = pdf.title;
+                    pList.appendChild(a);
+                }
+            });
+        }
+
+        function unlock() {
+            if(document.getElementById('pass').value === 'D2024') {
+                document.getElementById('lock').style.display = 'none';
+                document.getElementById('content').style.display = 'block';
+                document.body.classList.add('unlocked');
+                loadData();
+                // Chatbase showing logic
+                setTimeout(() => { 
+                    const chatBtn = document.getElementById('chatbase-bubble-button');
+                    if(chatBtn) chatBtn.style.setProperty('display', 'block', 'important'); 
+                }, 1000);
+            } else { 
+                alert('මුරපදය වැරදියි! නැවත උත්සාහ කරන්න.'); 
+            }
+        }
+
+        function changeVideo(id, title) {
+            document.getElementById('main-iframe').src = `https://www.youtube.com/embed/${id}?autoplay=1`;
+            document.getElementById('now-playing').innerText = `දැන් නරඹන්නේ: ${title}`;
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>
+
+    <script>
+    (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="3tbWTrGVbphdNO8-14Q9z";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+    </script>
+</body>
+</html>
